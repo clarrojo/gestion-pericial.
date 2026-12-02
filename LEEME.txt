@@ -1,3 +1,5 @@
-Gestión Pericial v2.14 — comprobación ligera de cambios
+Gestión Pericial v2.15 — comprobación ligera de cambios
 Base v2.12, sin Catastro. Conserva IndexedDB y fotografías. No borrar almacenamiento.
 Primera sincronización completa; tras una comprobación completa sin cambios remotos concurrentes se guarda una huella local. Si coincide con el listado de Drive se evita repetir la sincronización completa. La sincronización manual sigue disponible. Diagnóstico en configuración. Prueba real con Google pendiente.
+
+Comprueba y corrige la carpeta de cada expediente durante sincronización completa, incluso si el JSON no cambió. Traslado verificado por ID, sin copiar archivos. Prueba real pendiente.
