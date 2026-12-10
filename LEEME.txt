@@ -14,3 +14,5 @@ Novedades: aviso tras confirmar transacción IndexedDB, vibración si el navegad
 Actualizar en el mismo sitio HTTPS, previa copia de seguridad. Pruebas reales de Google Drive pendientes.
 
 2.19: inventario agrupado de carpetas, lecturas en lotes de cinco, metadatos de escritura para checkpoint y diagnóstico por fases. Prueba real con Google pendiente.
+
+V2.20: Mis tareas, notas generales y tareas de expedientes. Copia JSON incluye tareas generales; admite restaurar copias antiguas. Actualizar ambos dispositivos. Las ediciones simultáneas de una tarea general se resuelven por fecha de modificación.
