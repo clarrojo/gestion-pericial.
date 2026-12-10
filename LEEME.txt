@@ -1,3 +1,5 @@
+Gestión Pericial v2.18 — confirmación local y optimización conservadora
+
 Gestión Pericial v2.17 — aislamiento de conflictos
 Actualizar en la misma URL, sin borrar datos ni desinstalar. Exportar copia local antes de actualizar.
 Los JSON duplicados se aíslan por ID y número; no se eliminan ni sobrescriben. Los errores individuales de subida no bloquean los demás expedientes. Los errores globales de acceso o estructura todavía detienen la sincronización. Prueba real con Google pendiente.
@@ -6,3 +8,7 @@ Base v2.12, sin Catastro. Conserva IndexedDB y fotografías. No borrar almacenam
 Primera sincronización completa; tras una comprobación completa sin cambios remotos concurrentes se guarda una huella local. Si coincide con el listado de Drive se evita repetir la sincronización completa. La sincronización manual sigue disponible. Diagnóstico en configuración. Prueba real con Google pendiente.
 
 Comprueba y corrige la carpeta de cada expediente durante sincronización completa, incluso si el JSON no cambió. Traslado verificado por ID, sin copiar archivos. Prueba real pendiente.
+
+
+Novedades: aviso tras confirmar transacción IndexedDB, vibración si el navegador la permite, doble check global tras sincronización correcta, caché temporal de registros remotos por ID y fecha de modificación, menos consultas repetidas para expedientes sin cambios. Se mantienen las comprobaciones de carpetas y conflictos. No se modifica la base de datos ni el formato de los expedientes.
+Actualizar en el mismo sitio HTTPS, previa copia de seguridad. Pruebas reales de Google Drive pendientes.
