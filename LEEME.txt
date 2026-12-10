@@ -1,4 +1,4 @@
-Gestión Pericial v2.18 — confirmación local y optimización conservadora
+Gestión Pericial v2.19 — confirmación local y optimización conservadora
 
 Gestión Pericial v2.17 — aislamiento de conflictos
 Actualizar en la misma URL, sin borrar datos ni desinstalar. Exportar copia local antes de actualizar.
@@ -12,3 +12,5 @@ Comprueba y corrige la carpeta de cada expediente durante sincronización comple
 
 Novedades: aviso tras confirmar transacción IndexedDB, vibración si el navegador la permite, doble check global tras sincronización correcta, caché temporal de registros remotos por ID y fecha de modificación, menos consultas repetidas para expedientes sin cambios. Se mantienen las comprobaciones de carpetas y conflictos. No se modifica la base de datos ni el formato de los expedientes.
 Actualizar en el mismo sitio HTTPS, previa copia de seguridad. Pruebas reales de Google Drive pendientes.
+
+2.19: inventario agrupado de carpetas, lecturas en lotes de cinco, metadatos de escritura para checkpoint y diagnóstico por fases. Prueba real con Google pendiente.
