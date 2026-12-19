@@ -16,3 +16,5 @@ Actualizar en el mismo sitio HTTPS, previa copia de seguridad. Pruebas reales de
 2.19: inventario agrupado de carpetas, lecturas en lotes de cinco, metadatos de escritura para checkpoint y diagnóstico por fases. Prueba real con Google pendiente.
 
 V2.20: Mis tareas, notas generales y tareas de expedientes. Copia JSON incluye tareas generales; admite restaurar copias antiguas. Actualizar ambos dispositivos. Las ediciones simultáneas de una tarea general se resuelven por fecha de modificación.
+
+V2.21: evita serializar todos los expedientes y fotos en una sola cadena durante la comparación y la huella local. Exportación por expedientes mediante Blob. Captura errores al clonar datos. Conserva IndexedDB y formato remoto. Prueba real con Drive pendiente.
