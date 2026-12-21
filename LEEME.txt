@@ -1,4 +1,1 @@
-Gestión Pericial v2.35
-Sustituye los archivos del repositorio por los de este ZIP.
-Se retiran los botones de pólizas y se añade Ver carpeta (solo lectura, requiere Google conectado).
-No se cambia la sincronización ni se eliminan documentos.
+Gestión Pericial v2.37. Basada en v2.36. Indicadores compactos en cabecera y acceso general a Google Drive en Configuración. El botón Ver carpeta de cada expediente permanece intacto. Exportar copia antes de actualizar. Instalar en ambos dispositivos.
