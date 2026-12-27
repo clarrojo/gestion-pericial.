@@ -83,7 +83,7 @@ logSync('Conciliación y escritura',phase);phase=performance.now();let sheetWarn
 
 let revision=0,savingRemote=false,syncTimer;function scheduleSync(){syncState='pending';paintIndicators();clearTimeout(syncTimer);if(!navigator.onLine){ds('Sin conexión · cambios guardados localmente');return}if(!token||Date.now()>expires-30000){ds('Cambios locales · conecta Google para sincronizar');return}syncTimer=setTimeout(autoSync,2000)}
 async function autoSync(){if(!navigator.onLine||busy)return;if(driveBusy||probeBusy){clearTimeout(syncTimer);syncTimer=setTimeout(autoSync,2000);return;}if(!token||Date.now()>expires-30000){authButton(true);statusGoogle('Autorización caducada. Conecta con Google.');ds('Google desconectado o autorización caducada · cambios locales conservados');return;}if(document.hidden)return;await probeSync(true)}
-window.addEventListener('online',()=>{resumeGoogle();scheduleSync()});window.addEventListener('offline',()=>ds('Sin conexión · datos locales conservados'));document.addEventListener('visibilitychange',()=>{if(!document.hidden){resumeGoogle();if(syncState==='error')return;else if(revision!==syncedRevision)scheduleSync();else probeSync()}});setInterval(()=>{resumeGoogle();if(syncState!=='error')probeSync()},180000);
+window.addEventListener('online',()=>{resumeGoogle();scheduleSync()});window.addEventListener('offline',()=>ds('Sin conexión · datos locales conservados'));document.addEventListener('visibilitychange',()=>{if(!document.hidden){resumeGoogle();if(syncState==='error'){if(validToken()&&navigator.onLine&&db.some(c=>!c.closed&&c.photos.some(p=>!validPhotoRef(p))))scheduleSync();return;}else if(revision!==syncedRevision)scheduleSync();else probeSync()}});setInterval(()=>{resumeGoogle();if(syncState!=='error')probeSync()},180000);
 
 let cameraStream=null,cameraCase=null,cameraSaving=false,cameraGeneration=0;
 function photoMarks(){try{return JSON.parse(localStorage.getItem('gp-photo-verified')||'{}')}catch{return {}}}
@@ -203,3 +203,15 @@ function viewButtons(){return `<button type="button" aria-label="Vista detallada
 function setListView(compact){try{localStorage.setItem('gp-list-view',compact?'compact':'cards')}catch{}let buttons=document.querySelectorAll('.listToolbar button');buttons[0]?.setAttribute('aria-pressed',String(!compact));buttons[1]?.setAttribute('aria-pressed',String(compact));rows()}
 function navigateCase(id){let c=db.find(x=>x.id===id),u=navigationURL(c?.navAddress||c?.addr);if(u)window.open(u,'_blank','noopener,noreferrer');else alert('Dirección no válida')}
 function caseRow(c){let id=esc(c.id),status=c.closed?'closed':c.visited?'visited':'pending';if(compactView())return `<button class="compactCase ${status}" data-case-id="${id}" onclick="detail(this.dataset.caseId)"><b>${esc(c.num)}</b><span>${esc(c.addr)}</span><span aria-hidden="true">›</span></button>`;return `<article class="caseCard"><button class="caseTitle" data-case-id="${id}" onclick="detail(this.dataset.caseId)"><b>${esc(c.num)}</b><small>${c.closed?'Cerrado':c.visited?'Visitado':'Por visitar'}</small><strong>${esc(c.addr)}</strong></button>${c.visit?`<small>${esc(c.visit.replace('T',' · '))}</small>`:''}<div class="caseActions"><details><summary>☎ Contactos</summary>${callLinks(c,false)||'<small>Sin contactos</small>'}</details><button data-case-id="${id}" onclick="navigateCase(this.dataset.caseId)">➤ Navegar</button><button data-case-id="${id}" onclick="openCaseFolder(this.dataset.caseId)">📁 Carpeta</button><button data-case-id="${id}" onclick="detail(this.dataset.caseId)">Ver ›</button></div></article>`}
+
+// Wake Lock opcional: solo mientras se sincronizan fotos y la página es visible.
+let gpWake=null,gpWakePending=false;
+async function gpUpdateWake(){
+ const needed=!!photoProgress&&!document.hidden&&localStorage.getItem('gp-wake-photos')!=='0';
+ if(!needed){if(gpWake){const old=gpWake;gpWake=null;try{await old.release()}catch{}}return;}
+ if(!navigator.wakeLock||gpWake||gpWakePending)return;gpWakePending=true;
+ try{const lock=await navigator.wakeLock.request('screen');gpWake=lock;lock.addEventListener('release',()=>{if(gpWake===lock)gpWake=null});if(!photoProgress||document.hidden||localStorage.getItem('gp-wake-photos')==='0')await lock.release();}catch{}finally{gpWakePending=false;}
+}
+setInterval(gpUpdateWake,1500);document.addEventListener('visibilitychange',gpUpdateWake);
+
+document.getElementById('wakePhotos').checked=localStorage.getItem('gp-wake-photos')!=='0';
