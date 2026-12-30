@@ -1,3 +1,5 @@
-Gestión Pericial v2.38 - interfaz compacta.
-Conservar copia de seguridad y versión 2.37. Sustituir archivos en repositorio y publicar.
-Sin cambios en lógica de sincronización. Prueba real en PC y móvil pendiente.
+Gestión Pericial PWA 2.51 — actualización de prueba sobre 2.50.
+Antes de publicar: exportar copia local y comprobar sincronización. Sustituir los archivos en el mismo repositorio PWA y conservar la misma URL. No borrar datos del navegador.
+Incluye edición de dirección, conservación de dirección original y carpeta por ID, acceso a relato, grabación de audio, dictado en directo si el navegador lo admite, TXT, registro de visitas y kilometraje manual con consulta de ruta en Maps y CSV anual. Conserva el flujo Catastro de la 2.50.
+La grabación se guarda en el expediente y se sincroniza también como archivo; máximo 15 MB. El dictado no transcribe grabaciones previas. No hay IA de redacción ni DOCX. La base y vehículo habitual se configuran localmente por dispositivo. Las visitas conservan una copia de estos datos. No hay cálculo automático de rutas ni seguimiento continuo GPS. No hay captura automática de galería ni sincronización fiable con pantalla bloqueada. No sustituye a la aplicación Android de diagnóstico.
+Validación: sintaxis JavaScript y prueba aislada de registro; pendiente prueba real con Google, móvil y expedientes de prueba. No usar como única copia de evidencias fiscales.
